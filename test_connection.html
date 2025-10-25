@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Arduino Connection Test</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        .success { color: green; }
+        .error { color: red; }
+        .demo { color: orange; }
+    </style>
+</head>
+<body>
+    <h1>🧪 Arduino Connection Test</h1>
+    
+    <button onclick="testConnection()">Test Server Connection</button>
+    <button onclick="getSensorData()">Get Sensor Data</button>
+    
+    <div id="result" style="margin-top: 20px;"></div>
+
+    <script>
+        async function testConnection() {
+            try {
+                let response = await fetch('http://localhost:5000/test');
+                let data = await response.json();
+                document.getElementById('result').innerHTML = 
+                    `<p class="success">✅ ${data.message}</p>
+                     <p class="demo">📡 Status: ${data.status}</p>`;
+            } catch (error) {
+                document.getElementById('result').innerHTML = 
+                    `<p class="error">❌ Connection Failed: ${error}</p>`;
+            }
+        }
+        
+        async function getSensorData() {
+            try {
+                let response = await fetch('http://localhost:5000/data');
+                let data = await response.json();
+                
+                if (data.error) {
+                    document.getElementById('result').innerHTML = 
+                        `<p class="error">❌ Error: ${data.error}</p>`;
+                } else {
+                    document.getElementById('result').innerHTML = 
+                        `<p class="success">✅ Real-time Sensor Data:</p>
+                         <pre>${JSON.stringify(data, null, 2)}</pre>`;
+                }
+            } catch (error) {
+                document.getElementById('result').innerHTML = 
+                    `<p class="error">❌ Failed to get data: ${error}</p>`;
+            }
+        }
+        
+        // Auto-test on load
+        testConnection();
+    </script>
+</body>
+</html>

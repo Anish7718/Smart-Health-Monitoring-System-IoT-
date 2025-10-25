@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Health Monitoring Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="images/logo.png" type="image/png">
+</head>
+<body>
+  <!-- Top Header -->
+  <header>Smart Health Monitoring Dashboard</header>
+
+  <!-- Container: Left(Form) + Right(Output) -->
+  <div class="container">
+
+    <!-- Left: Patient Information Form -->
+    <div class="form-section">
+      <h2>Patient Information</h2>
+      <input type="text" id="patientName" placeholder="Enter Patient Name" required>
+      <input type="number" id="patientAge" placeholder="Enter Age" required>
+      <select id="patientGender">
+        <option value="" disabled selected>Gender</option>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+        <option value="Other">Other</option>
+      </select>
+
+    <input type="tel" id="patientmobile" 
+       placeholder="Enter Mobile No." 
+       required maxlength="10"
+       oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+      <br><br>
+      
+      <!-- Action Buttons -->
+      <button onclick="fetchAllSensors()">📡 Fetch All Sensors</button>
+      <button onclick="updateStatus()" fetchAllSensors().disable=true >✅ Check Patient Status</button>
+      <button onclick="printReport()">🖨️ Print Report</button>
+      <button onclick="resetData()" style="background-color: #dc3545;">🔄 Reset Data</button>
+    </div>
+
+    <!-- Right: Dashboard + Result -->
+    <div class="output-section">
+
+      <!-- Dashboard Cards with Individual Fetch Buttons -->
+      <div class="dashboard">
+        <div class="card">
+          <div class="title">Body Temperature 🌡️</div>
+          <div class="value" id="temp">-- °C</div>
+          <div class="status waiting" id="tempStatus">Click to Fetch</div>
+          <button class="sensor-btn" onclick="fetchTemperature()">📡 Fetch Temperature</button>
+        </div>
+
+        <div class="card">
+          <div class="title">Heart Rate ❤️</div>
+          <div class="value" id="heart">-- BPM</div>
+          <div class="status waiting" id="heartStatus">Click to Fetch</div>
+          <button class="sensor-btn" onclick="fetchHeartRate()">📡 Fetch Heart Rate</button>
+        </div>
+
+        <div class="card">
+          <div class="title">Oxygen Level (SpO₂) 🫁</div>
+          <div class="value" id="oxygen">-- %</div>
+          <div class="status waiting" id="oxygenStatus">Click to Fetch</div>
+          <button class="sensor-btn" onclick="fetchOxygen()">📡 Fetch Oxygen</button>
+        </div>
+
+        <div class="card">
+          <div class="title">Room Humidity 💧</div>
+          <div class="value" id="humidity">-- %</div>
+          <div class="status waiting" id="humidityStatus">Click to Fetch</div>
+          <button class="sensor-btn" onclick="fetchHumidity()">📡 Fetch Humidity</button>
+        </div>
+
+        <div class="card">
+          <div class="title">Fall Detection 🧍‍♂️</div>
+          <div class="value" id="fall">--</div>
+          <div class="status waiting" id="fallStatus">Click to Fetch</div>
+          <button class="sensor-btn" onclick="fetchFallDetection()">📡 Check Fall Status</button>
+        </div>
+      </div>
+
+      <!-- Result Box -->
+      <div class="status-row">
+        <div id="resultBox" class="animated-result" style="display:none;">
+          <div class="emoji">❓</div>
+          <p>Click "Check Status" Button</p>
+          <span class="hint">Overall Patient Status</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Permanent Note (Always Bottom) -->
+  <div class="note">
+    <div class="note-message">
+      <div class="scroll-text">
+        <strong>Project:</strong> Smart Health Monitoring Dashboard &nbsp;&nbsp;|&nbsp;&nbsp;
+        <strong>Objective:</strong> Display real-time health parameters on a web-based dashboard &nbsp;&nbsp;|&nbsp;&nbsp;
+        <strong>Team:</strong> Anish Kumar, Avinash Kumar, Vipul Thakur &nbsp;&nbsp;|&nbsp;&nbsp;
+        <strong>Note:</strong> Ensure all sensors remain connected for accurate data &nbsp;&nbsp;|&nbsp;&nbsp;
+        <strong>Update:</strong> Individual sensor data fetching available
+      </div>
+
+      <!-- Duplicate for seamless loop -->
+      <div class="scroll-text">
+        <strong>Project:</strong> Smart Health Monitoring Dashboard &nbsp;&nbsp;|&nbsp;&nbsp;
+        <strong>Objective:</strong> Display real-time health parameters on a web-based dashboard &nbsp;&nbsp;|&nbsp;&nbsp;
+        <strong>Team:</strong> Anish Kumar, Avinash Kumar, Vipul Thakur &nbsp;&nbsp;|&nbsp;&nbsp;
+        <strong>Note:</strong> Ensure all sensors remain connected for accurate data &nbsp;&nbsp;|&nbsp;&nbsp;
+        <strong>Update:</strong> Individual sensor data fetching available
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Alert Box - Add this before closing </body> tag -->
+ <!-- Custom Alert Modal -->
+<div id="customAlert">
+    <div class="alert-box">
+        <p id="alertMessage">Message here</p>
+        <button id="alertOkBtn">OK</button>
+    </div>
+</div>
+
+  <!-- External JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>

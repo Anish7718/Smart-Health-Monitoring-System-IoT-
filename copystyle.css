@@ -1,0 +1,581 @@
+/* General Page Styling */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f5f7fa;
+  color: #333;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Header */
+header {
+  background: #2a9d8f;
+  color: white;
+  text-align: center;
+  padding: 15px;
+  font-size: 22px;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+/* Main Container */
+.main-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 60px);
+  overflow: hidden;
+}
+
+/* Container: Left(Form) + Right(Output) */
+.container {
+  flex: 1;
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+  height: calc(100vh - 160px);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* Left Side (Form Section) */
+.form-section {
+  width: 500px;
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  height: 100%;
+  overflow-y: auto;
+}
+
+.form-section h2 {
+  margin-bottom: 15px;
+  color: #2a9d8f;
+  text-align: center;
+  font-size: 18px;
+}
+
+input, select {
+  padding: 10px;
+  margin: 6px 0;
+  width: 100%;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+button {
+  padding: 12px 20px;
+  background-color: #2a9d8f;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: all 0.3s ease;
+  width: 100%;
+}
+
+button:hover {
+  background-color: #21867a;
+  transform: translateY(-1px);
+}
+
+button[onclick="resetData"] {
+  background-color: #dc3545;
+}
+
+button[onclick="resetData"]:hover {
+  background-color: #c82333;
+}
+
+/* Individual status indicators */
+.status {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: bold;
+  margin-top: 5px;
+  text-align: center;
+}
+
+.status.normal {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.status.critical {
+  background-color: #f8d7da;
+  color: #721c24;
+  animation: blink 1s infinite;
+}
+
+.status.waiting {
+  background-color: #e2e3e5;
+  color: #383d41;
+}
+
+@keyframes blink {
+  0% { opacity: 1; }
+  50% { opacity: 0.5; }
+  100% { opacity: 1; }
+}
+
+/* Right Side (Dashboard + Result) */
+.output-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  overflow: hidden;
+  height: 100%;
+  
+}
+
+/* Dashboard Cards - Perfect 3x2 Grid for 6 Cards */
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 5px;
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  padding: 18px;
+  text-align: center;
+  transition: transform 0.2s;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 180px;
+  height: 100%;
+}
+
+.card:hover {
+  transform: scale(1.02);
+}
+
+.title {
+  font-size: 15px;
+  margin-bottom: 10px;
+  font-weight: bold;
+  color: #2a9d8f;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.value {
+  font-size: 20px;
+  font-weight: bold;
+  margin: 8px 0;
+  color: #333;
+  min-height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Sensor buttons */
+.sensor-btn {
+  padding: 8px 12px;
+  background-color: #17a2b8;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 11px;
+  cursor: pointer;
+  margin-top: 8px;
+  width: 100%;
+  transition: background 0.3s ease;
+}
+
+.sensor-btn:hover {
+  background-color: #138496;
+}
+
+.sensor-btn:active {
+  transform: scale(0.98);
+}
+
+/* Result Box */
+.status-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  height: 120px;
+}
+
+.animated-result {
+  width: 320px;
+  height: 100px;
+  border-radius: 12px;
+  padding: 15px;
+  text-align: center;
+  animation: fadeIn 1s ease forwards;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: #f4f4f4;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.animated-result p {
+  font-size: 16px;
+  font-weight: bold;
+  margin-top: 8px;
+}
+
+.happy {
+  background: #e0ffe5;
+  border: 2px solid #28a745;
+  color: #28a745;
+}
+
+.danger {
+  background: #ffe0e0;
+  border: 2px solid #dc3545;
+  color: #dc3545;
+  animation: pulse 2s infinite;
+}
+
+.waiting {
+  background: #fff3cd;
+  border: 2px solid #ffc107;
+  color: #856404;
+}
+
+.emoji {
+  font-size: 30px;
+}
+
+.hint {
+  font-size: 12px;
+  color: #888;
+  margin-top: 5px;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+  100% { transform: scale(1); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Permanent Note - Fixed at Bottom */
+.note {
+  background: #fff3cd;
+  color: #856404;
+  padding: 8px 15px;
+  border-top: 1px solid #ffeeba;
+  font-size: 16px;
+  font-weight: bold;
+  text-align: center;
+  flex-shrink: 0;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.note-message {
+  display: flex;
+  animation: scroll-left 20s linear infinite;
+  width: max-content;
+}
+
+.scroll-text {
+  display: inline-block;
+  white-space: nowrap;
+  padding-right: 40px;
+}
+
+@keyframes scroll-left {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+/* Custom Alert Modal */
+#customAlert {
+  display: none;
+  position: fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background: rgba(0,0,0,0.7);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+#customAlert .alert-box {
+  background: linear-gradient(to bottom, #0f3460, #1a1a2e);
+  padding: 25px 35px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+  border: 1px solid #128C7E;
+  max-width: 400px;
+  width: 90%;
+}
+
+#customAlert p {
+  margin-bottom: 20px;
+  font-size: 16px;
+  color: white;
+  line-height: 1.4;
+}
+
+#customAlert button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  background: linear-gradient(to right, #25D366, #1ebe5e);
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  width: auto;
+  margin: 0;
+}
+
+#customAlert button:hover {
+  background: linear-gradient(to right, #1ebe5e, #189e4d);
+}
+
+/* Scrollbar Styling */
+.dashboard::-webkit-scrollbar {
+  width: 6px;
+}
+
+.dashboard::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+.dashboard::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+.dashboard::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .dashboard {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+    height: auto;
+  }
+  
+  .form-section {
+    width: 100%;
+    height: auto;
+    margin-bottom: 15px;
+  }
+  
+  .dashboard {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+  
+  header {
+    font-size: 18px;
+    padding: 12px;
+  }
+  
+  .container {
+    padding: 15px;
+    gap: 15px;
+  }
+}
+
+
+/* Welcome Screen Styles */
+.welcome-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #2a9d8f, #1a759f);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  color: white;
+}
+
+.welcome-content {
+  text-align: center;
+  max-width: 800px;
+  padding: 40px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.welcome-logo {
+  font-size: 80px;
+  margin-bottom: 20px;
+}
+
+.welcome-content h1 {
+  font-size: 36px;
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+
+.welcome-content p {
+  font-size: 18px;
+  margin-bottom: 30px;
+  opacity: 0.9;
+}
+
+.welcome-features {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin: 30px 0;
+}
+
+.feature {
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  font-size: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.start-btn {
+  padding: 15px 40px;
+  font-size: 18px;
+  background: white;
+  color: #2a9d8f;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  margin-top: 20px;
+}
+
+.start-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.main-dashboard {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Medical Alert Styles */
+.medical-alert {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  justify-content: center;
+  align-items: center;
+  z-index: 3000;
+}
+
+.medical-alert .alert-box {
+  background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+  padding: 40px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  border: 3px solid #ff4444;
+  max-width: 500px;
+  width: 90%;
+  animation: pulse-alert 2s infinite;
+}
+
+.medical-alert .alert-icon {
+  font-size: 60px;
+  margin-bottom: 20px;
+}
+
+.medical-alert h3 {
+  color: white;
+  font-size: 28px;
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+
+.medical-alert p {
+  color: white;
+  font-size: 18px;
+  margin-bottom: 25px;
+  line-height: 1.5;
+}
+
+.medical-alert button {
+  padding: 12px 30px;
+  background: white;
+  color: #ff4444;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.medical-alert button:hover {
+  background: #f8f9fa;
+  transform: translateY(-2px);
+}
+
+@keyframes pulse-alert {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+/* Existing CSS remains same, just add at the end */
+/* ... previous CSS code ... */

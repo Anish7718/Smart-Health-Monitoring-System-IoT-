@@ -1,0 +1,356 @@
+/* General Page Styling */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #f5f7fa;
+  color: #333;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header (Fixed at Top) */
+header {
+  background: #2a9d8f;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  font-size: 24px;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+/* Container: Left(Form) + Right(Output) */
+.container {
+  flex: 1;
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+  height: calc(100vh - 120px);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* Left Side (Form Section) */
+.form-section {
+  width: 28%;
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  height: 87%;
+  overflow-y: auto;
+}
+
+.form-section h2 {
+  margin-bottom: 15px;
+  color: #2a9d8f;
+  text-align: center;
+}
+
+input, select {
+  padding: 10px;
+  margin: 5px 0;
+  width: 100%;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+button {
+  padding: 12px 20px;
+  background-color: #2a9d8f;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background 0.3s ease;
+}
+
+button:hover {
+  background-color: #21867a;
+}
+
+button[onclick="resetData"] {
+  background-color: #dc3545;
+}
+
+button[onclick="resetData"]:hover {
+  background-color: #c82333;
+}
+
+/* Individual status indicators */
+.status {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: bold;
+  margin-top: 5px;
+}
+
+.status.normal {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.status.critical {
+  background-color: #f8d7da;
+  color: #721c24;
+  animation: blink 1s infinite;
+}
+
+.status.waiting {
+  background-color: #e2e3e5;
+  color: #383d41;
+}
+
+@keyframes blink {
+  0% { opacity: 1; }
+  50% { opacity: 0.5; }
+  100% { opacity: 1; }
+}
+
+/* Right Side (Dashboard + Result) */
+.output-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  overflow-y: auto;
+  padding-right: 10px;
+}
+
+/* Dashboard Cards */
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  padding: 20px;
+  text-align: center;
+  transition: transform 0.2s;
+}
+
+.card:hover {
+  transform: scale(1.05);
+}
+
+.title {
+  font-size: 16px;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.value {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+/* Result Box */
+.status-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.animated-result {
+  width: 280px;
+  height: 200px;
+  border-radius: 16px;
+  padding: 20px;
+  text-align: center;
+  animation: fadeIn 1s ease forwards;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: #f4f4f4;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.animated-result p {
+  font-size: 18px;
+  font-weight: bold;
+  margin-top: 12px;
+}
+
+.happy {
+  background: #e0ffe5;
+  border: 2px solid #28a745;
+  color: #28a745;
+  animation: bounce 1s ease infinite alternate;
+}
+
+.danger {
+  background: #ffe0e0;
+  border: 2px solid #dc3545;
+  color: #dc3545;
+  animation: shake 0.8s ease infinite;
+}
+
+.waiting {
+  background: #fff3cd;
+  border: 2px solid #ffc107;
+  color: #856404;
+}
+
+.emoji {
+  font-size: 50px;
+  animation: scaleUp 0.8s ease-in-out infinite alternate;
+}
+
+.hint {
+  font-size: 16px;
+  color: #888;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bounce {
+  0% { transform: translateY(0px); }
+  100% { transform: translateY(-10px); }
+}
+
+@keyframes shake {
+  0% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
+  100% { transform: rotate(-2deg); }
+}
+
+@keyframes scaleUp {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.1); }
+}
+
+/* Permanent bottom note */
+.note {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #fff3cd;
+  color: #856404;
+  padding: 10px 20px;
+  border-top: 1px solid #ffeeba;
+  font-size: 14px;
+  font-weight: bold;
+  text-align: center;
+  box-shadow: 0px -2px 6px rgba(0,0,0,0.2);
+  z-index: 999;
+}
+
+.note-message {
+  display: flex;
+  width: max-content;
+  animation: scroll-left 25s linear infinite;
+}
+
+.scroll-text {
+  display: inline-block;
+  white-space: nowrap;
+  padding-right: 50px;
+}
+
+@keyframes scroll-left {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+
+/* Existing CSS remains same, just add these new styles */
+
+.sensor-btn {
+    padding: 8px 12px;
+    background-color: #17a2b8;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 12px;
+    cursor: pointer;
+    margin-top: 8px;
+    width: 100%;
+    transition: background 0.3s ease;
+}
+
+.sensor-btn:hover {
+    background-color: #138496;
+}
+
+.sensor-btn:active {
+    transform: scale(0.98);
+}
+
+/* Card height adjust for buttons */
+.card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    padding: 15px;
+    text-align: center;
+    transition: transform 0.2s;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 200px;
+}
+
+
+/* Custom Alert Modal */
+        #customAlert {
+            display: none;
+            position: fixed;
+            top:0; left:0;
+            width:100%; height:100%;
+            background: rgba(0,0,0,0.7);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        #customAlert .alert-box {
+            background: linear-gradient(to bottom, #0f3460, #1a1a2e);
+            padding: 30px 40px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            border: 1px solid #128C7E;
+            max-width: 400px;
+            width: 80%;
+        }
+        #customAlert p {
+            margin-bottom: 25px;
+            font-size: 18px;
+            color: white;
+            line-height: 1.5;
+        }
+        #customAlert button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            background: linear-gradient(to right, #25D366, #1ebe5e);
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        #customAlert button:hover {
+            background: linear-gradient(to right, #1ebe5e, #189e4d);
+            transform: translateY(-2px);
+        }
+
+
+  
